@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 168 84% 28%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 168 20% 94%;
+  --secondary-foreground: 168 84% 20%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 25% 50%;
+  --accent: 168 60% 90%;
+  --accent-foreground: 168 84% 20%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 168 84% 28%;
+  --radius: 0.625rem;
+  --sidebar-background: 168 84% 10%;
+  --sidebar-foreground: 168 20% 90%;
+  --sidebar-border: 168 40% 18%;
+  --sidebar-accent: 168 60% 18%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 168 84% 40%;
+  /* Risk colors */
+  --risk-low: 142 76% 36%;
+  --risk-medium: 38 92% 50%;
+  --risk-high: 0 84% 60%;
+  --risk-critical: 270 67% 47%;
+}
+
+.dark {
+  --background: 222 47% 6%;
+  --foreground: 210 40% 96%;
+  --card: 222 47% 9%;
+  --card-foreground: 210 40% 96%;
+  --popover: 222 47% 9%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 168 84% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 168 40% 18%;
+  --accent-foreground: 168 60% 80%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 168 84% 40%;
+  --sidebar-background: 222 47% 5%;
+  --sidebar-foreground: 168 20% 85%;
+  --sidebar-border: 168 30% 12%;
+  --sidebar-accent: 168 50% 14%;
+  --sidebar-accent-foreground: 168 60% 85%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-sidebar-background: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* { @apply border-border outline-ring/50; }
+body { @apply bg-background text-foreground font-sans antialiased; }
+
+/* Sidebar */
+.sidebar { background: hsl(var(--sidebar-background)); color: hsl(var(--sidebar-foreground)); }
+
+/* Risk badges */
+.risk-low      { @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300; }
+.risk-medium   { @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300; }
+.risk-high     { @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300; }
+.risk-critical { @apply bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300; }
+
+/* Glass card */
+.glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); }

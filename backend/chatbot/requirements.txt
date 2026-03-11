@@ -1,0 +1,27 @@
+# Core dependencies
+fastapi
+uvicorn[standard]
+python-multipart
+
+# LangChain and AI/ML
+langchain
+langchain-community
+langchain-core
+langchain-openai
+langchain-text-splitters
+openai
+chromadb
+sentence-transformers
+
+# Document processing
+pypdf
+
+# Multilingual support
+deep-translator
+gtts
+speechrecognition
+
+# Utilities
+python-dotenv
+requests
+nest-asyncio
